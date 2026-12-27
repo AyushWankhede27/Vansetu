@@ -1,0 +1,6 @@
+{
+  "name": "VanSetu",
+  "description": "Independent Indian GovTech demonstration for NFST and NOS scholarships — Bridging Aspirations with Opportunities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

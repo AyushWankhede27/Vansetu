@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --vs-forest: #0b5d46;
+  --vs-forest-hover: #084937;
+  --vs-forest-soft: #e6f2ee;
+  --vs-navy: #102a43;
+  --vs-bg: #f7f9f8;
+  --vs-surface: #ffffff;
+  --vs-surface-muted: #f0f4f2;
+  --vs-border: #d9e2df;
+  --vs-muted: #4b5d6b;
+  --vs-emerald: #10b981;
+  --vs-emerald-ink: #066f4d;
+  --vs-amber: #f59e0b;
+  --vs-amber-ink: #8a4b00;
+  --vs-amber-soft: #fef6e4;
+  --vs-red: #dc4545;
+  --vs-red-ink: #a61d1d;
+  --vs-red-soft: #fdecec;
+  --vs-font-display: "Plus Jakarta Sans", "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --vs-font-body: "Inter", "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --vs-font-num: "Manrope", "Inter", system-ui, sans-serif;
+}
+
+.dark {
+  --vs-bg: #0b1614;
+  --vs-surface: #12221f;
+  --vs-surface-muted: #182c28;
+  --vs-border: #253d38;
+  --vs-navy: #f1f5f4;
+  --vs-muted: #b0c2be;
+  --vs-forest-soft: #14362d;
+  --vs-emerald-ink: #5eead4;
+  --vs-amber-ink: #fcd34d;
+  --vs-amber-soft: #2e220d;
+  --vs-red-ink: #fca5a5;
+  --vs-red-soft: #311515;
+}
+
+html {
+  font-family: var(--vs-font-body);
+  background-color: var(--vs-bg);
+  color: var(--vs-navy);
+  scroll-behavior: smooth;
+}
+
+html.text-scale-large {
+  font-size: 112.5%;
+}
+
+html.text-scale-xlarge {
+  font-size: 125%;
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--vs-font-display);
+}
+
+.font-num {
+  font-family: var(--vs-font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+*:focus-visible {
+  outline: 2px solid #0b5d46;
+  outline-offset: 2px;
+}
+
+.dark *:focus-visible {
+  outline-color: #34d399;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: #0b5d46;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0 0 10px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.vs-card {
+  background-color: var(--vs-surface);
+  border: 1px solid var(--vs-border);
+  border-radius: 14px;
+}

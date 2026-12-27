@@ -1,0 +1,33 @@
+services:
+  vansetu:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DEMO_MODE=true
+      - MONGODB_URI=mongodb://mongo:27017/vansetu
+      - REDIS_URL=redis://redis:6379
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    depends_on:
+      - mongo
+      - redis
+    volumes:
+      - vansetu_data:/app/data
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  vansetu_data:
+  mongo_data:
